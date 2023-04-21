@@ -23,12 +23,30 @@ Welcome to the ZikoMatrix wiki!
 ## Static Methodes 
 ``` C++
   int r=2,c=3;
-  Matrix<r, c> z = Matrix<r, c>::zeros();
-  Matrix<r, c> o = Matrix<r, c>::ones();
-  Matrix<3> Id = Matrix<3>::id();
-  Matrix<4,5> Id = Matrix<4,5,double>::nums(6.7);
+  Matrix<r, c> Z = Matrix<r, c>::Zeros();
+  Matrix<r, c> O = Matrix<r, c>::Ones();
+  Matrix<3> Id = Matrix<3>::Id();
+  Matrix<4,5> Nums = Matrix<4,5,double>::Nums(6.7);
 ```
-## Operators
+## Operators 
+  ### List
+|Operator |operande
+|--|--
+|+|Matrix|
+|+|Scalar|
+|-|Matrix|
+|-|Scalar|
+|*|Scalar|
+|/|Scalar|
+|%|Integer|
+|+=|Matrix|
+|+=|Scalar|
+|-=|Matrix|
+|-=|Scalar|
+|*=|Scalar|
+|/=|Scalar|
+|%=|Integer|
+  ### Examples
 ``` C++
    int arr1[2][3] = {{1, 2, 3},{4, 5, 6}};
    int arr2[2][3] = {{2, 3, 4},{5, 6, 7}};
@@ -42,14 +60,25 @@ Welcome to the ZikoMatrix wiki!
 ## Other Methodes 
 |Methode|Description|Condition|
 |--|--|--|
-|`.reshape(r,c)`|Reshape the given matrix|The size of the new Matrix should be equal to the old one|
+|`.det()`|The determinant of the given matrix|should be a square matrix|
+|`.transpose()`|Transposes the given matrix |-|
+|`.reshape(r,c)`|Reshapes the given matrix|The size of the new Matrix should be equal to the old one|
 |`.transpose()`|Transposes the given matrix |-|
 |`.slice(r0,c0,r1,c1)`|Extracts a sub-matrix from the original matrix, |-|
-|`.hstack(M)`|S the original matrix vertically with ths matrix M|-|
-|`.vstack(M)`|Stacks the original matrix horizontally with ths matrix M|-|
+|`.deleteRow(i)`||-|
+|`.deleteCol(j)`||-|
+|`.hstack(M)`|Stacks the original matrix vertically with the matrix M|-|
+|`.vstack(M)`|Stacks the original matrix horizontally with the matrix M|-|
+|`.clamp(min,max)`||-|
+|`.lerp(min,max)`||-|
+|`.norm(min,max)`||-|
+|`.map(a1,b1,a2,b2)`||-|
+|`.count(n)`||-|
 ## Testers
 |Methode|description|
-|--|--|
+|-|---|
+|`isId()`|determines whether a given matrix is identity matrix or not|
 |`isSquare()`|determines whether a given matrix is square or not|
 |`isSym()`|determines whether a given matrix is symmetric or not|
-|`isId()`|determines whether a given matrix is identity matrix or not|
+|`isAntiSym()`|determines whether a given matrix is antisymmetric or not|
+

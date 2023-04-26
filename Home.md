@@ -30,22 +30,26 @@ Welcome to the ZikoMatrix wiki!
 ```
 ## Operators 
   ### List
-|Operator |operande
-|--|--
-|+|Matrix|
-|+|Scalar|
-|-|Matrix|
-|-|Scalar|
-|*|Scalar|
-|/|Scalar|
-|%|Integer|
-|+=|Matrix|
-|+=|Scalar|
-|-=|Matrix|
-|-=|Scalar|
-|*=|Scalar|
-|/=|Scalar|
-|%=|Integer|
+M1: Matrix
+|Operator |Operande|Syntax|
+|--|--|--|
+|+|M2:Matrix|`Matrix<r,c,type> M3=M1+M2;`|
+|+|a:Scalar|`Matrix<r,c,type> M3=M1+a;`|
+|-|M2:Matrix|`Matrix<r,c,type> M3=M1-M2;`|
+|-|a:Scalar|`Matrix<r,c,type> M3=M1-a;`|
+|*|M2:Matrix|`Matrix<r,c,type> M3=M1*M2;`|
+|*|a:Scalar|`Matrix<r,c,type> M3=M1*a;`|
+|/|a:Scalar|`Matrix<r,c,type> M3=M1/a;`|
+|=|a:Matrix|`Matrix<r,c,type> M3=M1;`|
+|%|a:Integer|`Matrix<r,c,type> M3=M1ùa;`|
+|+=|M2:Matrix|`M1+=M2;`|
+|+=|a:Scalar|`M1+=a;`|
+|-=|M2:Matrix|`M1-=M2;`|
+|-=|a:Scalar|`M1-=a;`|
+|*=|M2:Matrix|`M1*=M2;`|
+|*=|a:Scalar|`M1+=a;`|
+|/=|a:Scalar|`M1/=a;`|
+|%=|a:Integer|`M1%=a;`|
   ### Examples
 ``` C++
    int arr1[2][3] = {{1, 2, 3},{4, 5, 6}};
@@ -57,23 +61,26 @@ Welcome to the ZikoMatrix wiki!
    M3+=M3;
    M4-=M3;
 ```
-## Other Methodes 
-|Methode|Description|Condition|
-|--|--|--|
-|`.det()`|The determinant of the given matrix|should be a square matrix|
-|`.transpose()`|Transposes the given matrix |-|
-|`.reshape(r,c)`|Reshapes the given matrix|The size of the new Matrix should be equal to the old one|
-|`.transpose()`|Transposes the given matrix |-|
-|`.slice(r0,c0,r1,c1)`|Extracts a sub-matrix from the original matrix, |-|
-|`.deleteRow(i)`||-|
-|`.deleteCol(j)`||-|
-|`.hstack(M)`|Stacks the original matrix vertically with the matrix M|-|
-|`.vstack(M)`|Stacks the original matrix horizontally with the matrix M|-|
-|`.clamp(min,max)`||-|
-|`.lerp(min,max)`||-|
-|`.norm(min,max)`||-|
-|`.map(a1,b1,a2,b2)`||-|
-|`.count(n)`||-|
+## Void Methodes 
+|Methode|Description|Example|Condition|
+|-|--|-|--|
+|`.clone()`|||-|
+|`.print()`|||-|
+|`.det()`|The determinant of the given matrix|[View](https://github.com/zakarialaoui10/ZikoMatrix/edit/main/examples/Determinant/det.ino)|should be a square matrix|
+|`.transpose()`|Transposes the given matrix |[View](https://github.com/zakarialaoui10/ZikoMatrix/edit/main/examples/Transformation/Transpose/transpose.ino)|-|
+|`.comatrice()`| |[View](https://github.com/zakarialaoui10/ZikoMatrix/edit/main/examples/Transformation/Comatrice/comatrice.ino)|-|
+|`.reshape(r,c)`|Reshapes the given matrix|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Transformation/Reshape/reshape.ino)|The size of the new Matrix should be equal to the old one|
+|`.slice(r0,c0,r1,c1)`|Extracts a sub-matrix from the original matrix,|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Transformation/Slice/slice.ino)|-|
+|`.deleteRow(i)`|Remove a specific row from the original matrix.|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Transformation/DeleteCol/deleteCol.ino)|-|
+|`.deleteCol(j)`|Remove a specific column from the original matrix.|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Transformation/DeleteCol/deleteCol.ino)|-|
+|`.hstack(M)`|Stacks the original matrix horizontally with the matrix M|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Transformation/Vstack/vstack.ino)|The number of cols in both matrices should be the same,|
+|`.vstack(M)`|Stacks the original matrix vertically with the matrix M|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Transformation/Hsatck/hstack.ino)|The number of rows in both matrices should be the same,|
+|`.foreach(lambda_func)`|Higher-order function that takes a function as an argument and applies it to each element of the Matrix.|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Foreach/foreach.ino)|-|
+|`.clamp(min,max)`|clamp all matrix elements between min and max|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Iteration/Norm/norm.ino)|-|
+|`.lerp(min,max)`||[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Iteration/Lerp/lerp.ino)|-|
+|`.norm(min,max)`|Normalize the values in a matrix to a range between 0 and 1|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Iteration/Norm/norm.ino)|-|
+|`.map(a1,b1,a2,b2)`|Map the values of a matrix from one range to another.|[View](https://github.com/zakarialaoui10/ZikoMatrix/blob/main/examples/Iteration/Map/map.ino)|-|
+|`.count(n)`|||-|
 ## Testers
 |Methode|description|
 |-|---|
@@ -82,3 +89,5 @@ Welcome to the ZikoMatrix wiki!
 |`isSym()`|determines whether a given matrix is symmetric or not|
 |`isAntiSym()`|determines whether a given matrix is antisymmetric or not|
 
+# License 
+ This projet is licensed under the terms of MIT License </br></br>![MIT](https://img.shields.io/github/license/zakarialaoui10/ZikoMatrix?color=rgb%2820%2C21%2C169%29)
